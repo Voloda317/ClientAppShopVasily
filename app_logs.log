@@ -1,0 +1,183 @@
+2026-02-27 10:36:48,991 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-02-27 10:36:49,192 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 10:36:49,194 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 11 шин
+2026-02-27 10:36:49,206 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-02-27 10:36:49,370 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 10:36:49,371 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 11 шин
+2026-02-27 10:36:49,701 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-02-27 10:36:49,864 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 10:36:49,865 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 11 шин
+2026-02-27 10:38:46,205 - src.api.wheels - wheels.py:16 - get_wheels - INFO - Запрос списка всех дисков с сервера
+2026-02-27 10:38:46,403 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/wheels/ "HTTP/1.1 200 OK"
+2026-02-27 10:38:46,404 - src.api.wheels - wheels.py:24 - get_wheels - INFO - Успешно получено 0 дисков
+2026-02-27 10:38:57,616 - src.api.wheels - wheels.py:98 - create_wheel - INFO - Создание нового диска: {'name': 'asd', 'brand': 'asd', 'model': 'asd', 'diameter': 1, 'width': 1, 'et': 1, 'dia': 1.0, 'pcd': '1'}
+2026-02-27 10:38:57,798 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: POST http://127.0.0.1:8000/wheels/ "HTTP/1.1 200 OK"
+2026-02-27 10:38:57,799 - src.api.wheels - wheels.py:106 - create_wheel - INFO - Диск успешно создан с id 1
+2026-02-27 10:38:57,814 - src.api.wheels - wheels.py:16 - get_wheels - INFO - Запрос списка всех дисков с сервера
+2026-02-27 10:38:57,982 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/wheels/ "HTTP/1.1 200 OK"
+2026-02-27 10:38:57,984 - src.api.wheels - wheels.py:24 - get_wheels - INFO - Успешно получено 1 дисков
+2026-02-27 10:39:04,024 - src.api.wheels - wheels.py:16 - get_wheels - INFO - Запрос списка всех дисков с сервера
+2026-02-27 10:39:04,189 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/wheels/ "HTTP/1.1 200 OK"
+2026-02-27 10:39:04,190 - src.api.wheels - wheels.py:24 - get_wheels - INFO - Успешно получено 1 дисков
+2026-02-27 10:39:06,603 - src.api.wheels - wheels.py:16 - get_wheels - INFO - Запрос списка всех дисков с сервера
+2026-02-27 10:39:06,766 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/wheels/ "HTTP/1.1 200 OK"
+2026-02-27 10:39:06,767 - src.api.wheels - wheels.py:24 - get_wheels - INFO - Успешно получено 1 дисков
+2026-02-27 10:39:07,603 - src.api.wheels - wheels.py:75 - get_wheel - INFO - Запрос диска с id 1
+2026-02-27 10:39:07,767 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/wheels/1 "HTTP/1.1 200 OK"
+2026-02-27 10:39:07,768 - src.api.wheels - wheels.py:86 - get_wheel - INFO - Диск 1 успешно получен
+2026-02-27 10:39:14,602 - src.api.wheels - wheels.py:123 - update_wheel - INFO - Обновление диска 1 с данными: {'name': 'asd', 'brand': 'asd', 'model': 'asd', 'diameter': 1, 'width': 1, 'et': 1, 'dia': 1.0, 'pcd': '223'}
+2026-02-27 10:39:14,782 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: PATCH http://127.0.0.1:8000/wheels/1 "HTTP/1.1 200 OK"
+2026-02-27 10:39:14,784 - src.api.wheels - wheels.py:134 - update_wheel - INFO - Диск 1 успешно обновлен
+2026-02-27 10:39:14,796 - src.api.wheels - wheels.py:16 - get_wheels - INFO - Запрос списка всех дисков с сервера
+2026-02-27 10:39:14,967 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/wheels/ "HTTP/1.1 200 OK"
+2026-02-27 10:39:14,968 - src.api.wheels - wheels.py:24 - get_wheels - INFO - Успешно получено 1 дисков
+2026-02-27 10:39:18,784 - src.api.wheels - wheels.py:16 - get_wheels - INFO - Запрос списка всех дисков с сервера
+2026-02-27 10:39:18,961 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/wheels/ "HTTP/1.1 200 OK"
+2026-02-27 10:39:18,962 - src.api.wheels - wheels.py:24 - get_wheels - INFO - Успешно получено 1 дисков
+2026-02-27 10:39:24,434 - src.api.wheels - wheels.py:16 - get_wheels - INFO - Запрос списка всех дисков с сервера
+2026-02-27 10:39:24,599 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/wheels/ "HTTP/1.1 200 OK"
+2026-02-27 10:39:24,600 - src.api.wheels - wheels.py:24 - get_wheels - INFO - Успешно получено 1 дисков
+2026-02-27 10:39:31,985 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-02-27 10:39:32,152 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 10:39:32,153 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 11 шин
+2026-02-27 10:39:36,675 - src.api.tires - tires.py:144 - delete_tire - INFO - Удаление шины 11
+2026-02-27 10:39:36,853 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: DELETE http://127.0.0.1:8000/tires/11 "HTTP/1.1 200 OK"
+2026-02-27 10:39:36,854 - src.api.tires - tires.py:155 - delete_tire - INFO - Шина 11 успешно удалена
+2026-02-27 10:39:36,865 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-02-27 10:39:37,031 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 10:39:37,031 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 10 шин
+2026-02-27 12:03:56,812 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-02-27 12:03:57,091 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 12:03:57,092 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 10 шин
+2026-02-27 12:04:26,206 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-02-27 12:04:26,376 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 12:04:26,377 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 10 шин
+2026-02-27 12:04:26,675 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-02-27 12:04:26,851 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 12:04:26,852 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 10 шин
+2026-02-27 12:04:26,947 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-02-27 12:04:27,120 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 12:04:27,121 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 10 шин
+2026-02-27 12:04:37,032 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-02-27 12:04:37,208 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 12:04:37,209 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 10 шин
+2026-02-27 12:07:14,534 - src.api.tires - tires.py:144 - delete_tire - INFO - Удаление шины 1
+2026-02-27 12:07:14,716 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: DELETE http://127.0.0.1:8000/tires/1 "HTTP/1.1 200 OK"
+2026-02-27 12:07:14,717 - src.api.tires - tires.py:155 - delete_tire - INFO - Шина 1 успешно удалена
+2026-02-27 12:07:14,730 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-02-27 12:07:14,901 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 12:07:14,902 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-02-27 12:07:18,256 - src.api.tires - tires.py:144 - delete_tire - INFO - Удаление шины 10
+2026-02-27 12:07:18,441 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: DELETE http://127.0.0.1:8000/tires/10 "HTTP/1.1 200 OK"
+2026-02-27 12:07:18,442 - src.api.tires - tires.py:155 - delete_tire - INFO - Шина 10 успешно удалена
+2026-02-27 12:07:18,454 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-02-27 12:07:18,628 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 12:07:18,630 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 8 шин
+2026-02-27 12:07:21,248 - src.api.tires - tires.py:144 - delete_tire - INFO - Удаление шины 9
+2026-02-27 12:07:21,439 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: DELETE http://127.0.0.1:8000/tires/9 "HTTP/1.1 200 OK"
+2026-02-27 12:07:21,440 - src.api.tires - tires.py:155 - delete_tire - INFO - Шина 9 успешно удалена
+2026-02-27 12:07:21,453 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-02-27 12:07:21,626 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 12:07:21,627 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 7 шин
+2026-02-27 12:08:33,293 - src.api.tires - tires.py:96 - create_tire - INFO - Создание новой шины: {'name': 'DREDRDE', 'brand': 'VovaWheels', 'model': '283764', 'seasons': 'jhgawksjhgd', 'width': 8273648, 'height': 876876, 'radius': 876786}
+2026-02-27 12:08:33,481 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: POST http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 12:08:33,482 - src.api.tires - tires.py:104 - create_tire - INFO - Шина успешно создана с id 12
+2026-02-27 12:08:33,494 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-02-27 12:08:33,668 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 12:08:33,670 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 8 шин
+2026-02-27 12:09:11,607 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-02-27 12:09:11,777 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 12:09:11,778 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 8 шин
+2026-02-27 12:13:31,528 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-02-27 12:13:31,704 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 12:13:31,705 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 8 шин
+2026-02-27 12:14:19,239 - src.api.tires - tires.py:96 - create_tire - INFO - Создание новой шины: {'name': '; DROP TABLE tires;', 'brand': 'jkh', 'model': 'kjh', 'seasons': 'kjh', 'width': 876876, 'height': 876876, 'radius': 876}
+2026-02-27 12:14:19,430 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: POST http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 12:14:19,432 - src.api.tires - tires.py:104 - create_tire - INFO - Шина успешно создана с id 13
+2026-02-27 12:14:19,446 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-02-27 12:14:19,622 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 12:14:19,623 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-02-27 12:14:39,070 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-02-27 12:14:39,247 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 12:14:39,248 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-02-27 12:14:39,349 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-02-27 12:14:39,517 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 12:14:39,518 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-02-27 12:14:40,112 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-02-27 12:14:40,291 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 12:14:40,292 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-02-27 12:14:41,249 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-02-27 12:14:41,421 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-02-27 12:14:41,422 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-03-01 19:26:22,602 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-03-01 19:26:22,844 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-03-01 19:26:22,845 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-03-01 19:26:34,128 - src.api.tires - tires.py:53 - search_tires - INFO - Поиск шин с фильтрами: {'name': 'DREDRDE'}
+2026-03-01 19:26:34,144 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/search?name=DREDRDE "HTTP/1.1 200 OK"
+2026-03-01 19:26:34,145 - src.api.tires - tires.py:61 - search_tires - INFO - Поиск вернул 1 результатов
+2026-03-01 19:27:36,482 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-03-01 19:27:36,499 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-03-01 19:27:36,500 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-03-01 19:27:49,825 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-03-01 19:27:49,842 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-03-01 19:27:49,843 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-03-01 19:27:56,824 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-03-01 19:27:56,843 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-03-01 19:27:56,844 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-03-01 19:28:03,009 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-03-01 19:28:03,028 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-03-01 19:28:03,029 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-03-01 19:54:30,053 - src.api.tires - tires.py:53 - search_tires - INFO - Поиск шин с фильтрами: {'name': 'DREDRDE'}
+2026-03-01 19:54:30,086 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/search?name=DREDRDE "HTTP/1.1 200 OK"
+2026-03-01 19:54:30,087 - src.api.tires - tires.py:61 - search_tires - INFO - Поиск вернул 1 результатов
+2026-03-01 20:08:00,933 - src.api.tires - tires.py:46 - search_tires - INFO - Поиск шин с фильтрами: {'name': 'DREDRDE'}
+2026-03-01 20:08:00,997 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/search?name=DREDRDE "HTTP/1.1 200 OK"
+2026-03-01 20:08:00,997 - src.api.tires - tires.py:53 - search_tires - INFO - Поиск вернул 1 результатов
+2026-03-01 20:08:21,972 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-03-01 20:08:21,989 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-03-01 20:08:21,989 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-03-01 20:08:28,096 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-03-01 20:08:28,104 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-03-01 20:08:28,104 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-03-01 20:08:32,938 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-03-01 20:08:32,956 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-03-01 20:08:32,957 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-03-01 20:08:34,076 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-03-01 20:08:34,095 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-03-01 20:08:34,096 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-03-01 20:08:34,656 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-03-01 20:08:34,674 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-03-01 20:08:34,675 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-03-01 20:08:34,981 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-03-01 20:08:34,998 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-03-01 20:08:34,999 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-03-01 20:08:35,377 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-03-01 20:08:35,396 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-03-01 20:08:35,397 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-03-01 20:08:35,618 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-03-01 20:08:35,636 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-03-01 20:08:35,636 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-03-01 20:08:35,798 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-03-01 20:08:35,816 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-03-01 20:08:35,817 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-03-01 20:08:35,958 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-03-01 20:08:35,974 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-03-01 20:08:35,975 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-03-01 20:08:36,119 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-03-01 20:08:36,138 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-03-01 20:08:36,139 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-03-01 20:08:36,299 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-03-01 20:08:36,319 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-03-01 20:08:36,319 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-03-01 20:08:36,478 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-03-01 20:08:36,496 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-03-01 20:08:36,497 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-03-01 23:49:28,187 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-03-01 23:49:28,237 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-03-01 23:49:28,237 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
+2026-03-01 23:49:32,269 - src.api.tires - tires.py:59 - search_tires - INFO - Поиск шин с фильтрами: {'name': 'DREDRDE'}
+2026-03-01 23:49:32,278 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/search?name=DREDRDE "HTTP/1.1 200 OK"
+2026-03-01 23:49:32,279 - src.api.tires - tires.py:69 - search_tires - INFO - Поиск вернул 1 результатов
+2026-03-01 23:49:34,794 - src.api.tires - tires.py:16 - get_tires - INFO - Запрос списка всех шин с сервера
+2026-03-01 23:49:34,812 - httpx - _client.py:1740 - _send_single_request - INFO - HTTP Request: GET http://127.0.0.1:8000/tires/ "HTTP/1.1 200 OK"
+2026-03-01 23:49:34,813 - src.api.tires - tires.py:24 - get_tires - INFO - Успешно получено 9 шин
