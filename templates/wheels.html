@@ -1,259 +1,209 @@
-{% extends "base.html" %}
-
-{% block title %}Управление дисками{% endblock %}
-
-{% block content %}
-<h1 class="mb-4">Управление дисками</h1>
-
-<!-- Форма поиска -->
-<div class="card mb-4">
-    <div class="card-header">Поиск дисков</div>
-    <div class="card-body">
-        <form id="searchForm">
-            <div class="row g-3">
-                <div class="col-md-3">
-                    <input type="text" class="form-control" id="searchName" placeholder="Название">
-                </div>
-                <div class="col-md-3">
-                    <input type="text" class="form-control" id="searchBrand" placeholder="Бренд">
-                </div>
-                <div class="col-md-3">
-                    <input type="text" class="form-control" id="searchModel" placeholder="Модель">
-                </div>
-                <div class="col-md-2">
-                    <input type="number" class="form-control" id="searchDiameter" placeholder="Диаметр">
-                </div>
-                <div class="col-md-2">
-                    <input type="number" class="form-control" id="searchWidth" placeholder="Ширина">
-                </div>
-                <div class="col-md-2">
-                    <input type="number" class="form-control" id="searchEt" placeholder="ET">
-                </div>
-                <div class="col-md-2">
-                    <input type="number" step="0.1" class="form-control" id="searchDia" placeholder="DIA">
-                </div>
-                <div class="col-md-2">
-                    <input type="text" class="form-control" id="searchPcd" placeholder="PCD">
-                </div>
-                <div class="col-md-2">
-                    <button type="submit" class="btn btn-primary w-100">Поиск</button>
-                </div>
-                <div class="col-md-2">
-                    <button type="button" class="btn btn-secondary w-100" onclick="resetSearch()">Сброс</button>
-                </div>
-            </div>
-        </form>
-    </div>
-</div>
-
-<!-- Кнопка добавления -->
-<button type="button" class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#wheelModal" onclick="clearModal()">
-    Добавить диск
-</button>
-
-<!-- Таблица дисков -->
-<table class="table table-bordered table-hover">
-    <thead class="table-dark">
-        <tr>
-            <th>ID</th>
-            <th>Название</th>
-            <th>Бренд</th>
-            <th>Модель</th>
-            <th>Диаметр</th>
-            <th>Ширина</th>
-            <th>ET</th>
-            <th>DIA</th>
-            <th>PCD</th>
-            <th>Действия</th>
-        </tr>
-    </thead>
-    <tbody id="wheelTableBody">
-        <!-- Данные загружаются через JS -->
-    </tbody>
-</table>
-
-<!-- Модальное окно для создания/редактирования -->
-<div class="modal fade" id="wheelModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="modalTitle">Добавить диск</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <form id="wheelForm">
-                    <input type="hidden" id="wheelId">
-                    <div class="mb-3">
-                        <label class="form-label">Название</label>
-                        <input type="text" class="form-control" id="name" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Бренд</label>
-                        <input type="text" class="form-control" id="brand" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Модель</label>
-                        <input type="text" class="form-control" id="model" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Диаметр</label>
-                        <input type="number" class="form-control" id="diameter" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Ширина</label>
-                        <input type="number" class="form-control" id="width" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">ET</label>
-                        <input type="number" class="form-control" id="et">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">DIA</label>
-                        <input type="number" step="0.1" class="form-control" id="dia">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">PCD</label>
-                        <input type="text" class="form-control" id="pcd">
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
-                <button type="button" class="btn btn-primary" onclick="saveWheel()">Сохранить</button>
-            </div>
-        </div>
-    </div>
-</div>
-{% endblock %}
-
 {% block scripts %}
 <script>
-    const API_BASE = '/wheels';
-    let currentWheelId = null;
-    const modal = new bootstrap.Modal(document.getElementById('wheelModal'));
+  const API_BASE = "/wheels";
+  let currentWheelId = null;
+  const modalEl = document.getElementById("wheelModal");
+  const modal = new bootstrap.Modal(modalEl);
 
-    document.addEventListener('DOMContentLoaded', loadWheels);
-    document.getElementById('searchForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        searchWheels();
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("searchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      searchWheels();
     });
 
-    async function loadWheels() {
-        const response = await fetch(API_BASE);
-        const wheels = await response.json();
-        renderWheels(wheels);
+    loadWheels();
+  });
+
+  function val(id) {
+    const el = document.getElementById(id);
+    return el ? el.value.trim() : "";
+  }
+
+  function numOrNull(id) {
+    const v = val(id);
+    if (v === "") return null;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  async function fetchJson(url, options = {}) {
+    const resp = await fetch(url, options);
+    if (!resp.ok) {
+      const text = await resp.text();
+      throw new Error(`${resp.status} ${text}`);
+    }
+    // если вдруг бэкенд вернёт пустое тело
+    const contentType = resp.headers.get("content-type") || "";
+    if (!contentType.includes("application/json")) return null;
+    return await resp.json();
+  }
+
+  function buildSearchParams() {
+    const params = new URLSearchParams();
+
+    const mapping = [
+      ["name", val("searchName")],
+      ["brand", val("searchBrand")],
+      ["model", val("searchModel")],
+      ["diameter", val("searchDiameter")],
+      ["width", val("searchWidth")],
+      ["et", val("searchEt")],
+      ["dia", val("searchDia")],
+      ["pcd", val("searchPcd")],
+    ];
+
+    for (const [key, value] of mapping) {
+      if (value !== "") params.set(key, value);
     }
 
-    async function searchWheels() {
-        const params = new URLSearchParams();
-        if (document.getElementById('searchName').value) params.append('name', document.getElementById('searchName').value);
-        if (document.getElementById('searchBrand').value) params.append('brand', document.getElementById('searchBrand').value);
-        if (document.getElementById('searchModel').value) params.append('model', document.getElementById('searchModel').value);
-        if (document.getElementById('searchDiameter').value) params.append('diameter', document.getElementById('searchDiameter').value);
-        if (document.getElementById('searchWidth').value) params.append('width', document.getElementById('searchWidth').value);
-        if (document.getElementById('searchEt').value) params.append('et', document.getElementById('searchEt').value);
-        if (document.getElementById('searchDia').value) params.append('dia', document.getElementById('searchDia').value);
-        if (document.getElementById('searchPcd').value) params.append('pcd', document.getElementById('searchPcd').value);
+    return params;
+  }
 
-        const response = await fetch(`${API_BASE}/search?${params}`);
-        const wheels = await response.json();
-        renderWheels(wheels);
+  // ---------- load/search ----------
+  async function loadWheels() {
+    try {
+      const wheels = await fetchJson(`${API_BASE}/`);
+      renderWheels(wheels || []);
+    } catch (err) {
+      alert(`Ошибка загрузки дисков: ${err.message}`);
+    }
+  }
+
+  async function searchWheels() {
+    const params = buildSearchParams();
+    const url = params.toString()
+      ? `${API_BASE}/search?${params.toString()}`
+      : `${API_BASE}/`;
+
+    try {
+      const wheels = await fetchJson(url);
+      renderWheels(wheels || []);
+    } catch (err) {
+      alert(`Ошибка поиска: ${err.message}`);
+    }
+  }
+
+  function resetSearch() {
+    document.getElementById("searchForm").reset();
+    loadWheels();
+  }
+
+  // ---------- render ----------
+  function renderWheels(wheels) {
+    const tbody = document.getElementById("wheelTableBody");
+    tbody.innerHTML = "";
+
+    wheels.forEach((wheel) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${wheel.id}</td>
+        <td>${wheel.name}</td>
+        <td>${wheel.brand}</td>
+        <td>${wheel.model}</td>
+        <td>${wheel.diameter}</td>
+        <td>${wheel.width}</td>
+        <td>${wheel.et ?? "-"}</td>
+        <td>${wheel.dia ?? "-"}</td>
+        <td>${wheel.pcd ?? "-"}</td>
+        <td>
+          <button class="btn btn-sm btn-warning" data-action="edit" data-id="${wheel.id}">Редактировать</button>
+          <button class="btn btn-sm btn-danger" data-action="delete" data-id="${wheel.id}">Удалить</button>
+        </td>
+      `;
+      tbody.appendChild(row);
+    });
+
+    // Делегирование событий вместо inline onclick
+    tbody.querySelectorAll("button[data-action]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = Number(btn.dataset.id);
+        if (btn.dataset.action === "edit") await editWheel(id);
+        if (btn.dataset.action === "delete") await deleteWheel(id);
+      });
+    });
+  }
+
+  // ---------- modal ----------
+  function clearModal() {
+    document.getElementById("wheelForm").reset();
+    document.getElementById("wheelId").value = "";
+    document.getElementById("modalTitle").innerText = "Добавить диск";
+    currentWheelId = null;
+  }
+
+  async function editWheel(id) {
+    try {
+      const wheel = await fetchJson(`${API_BASE}/${id}`);
+      document.getElementById("wheelId").value = wheel.id;
+      document.getElementById("name").value = wheel.name ?? "";
+      document.getElementById("brand").value = wheel.brand ?? "";
+      document.getElementById("model").value = wheel.model ?? "";
+      document.getElementById("diameter").value = wheel.diameter ?? "";
+      document.getElementById("width").value = wheel.width ?? "";
+      document.getElementById("et").value = wheel.et ?? "";
+      document.getElementById("dia").value = wheel.dia ?? "";
+      document.getElementById("pcd").value = wheel.pcd ?? "";
+
+      document.getElementById("modalTitle").innerText = "Редактировать диск";
+      currentWheelId = id;
+      modal.show();
+    } catch (err) {
+      alert(`Ошибка получения диска: ${err.message}`);
+    }
+  }
+
+  async function saveWheel() {
+    // обязательные
+    const diameter = numOrNull("diameter");
+    const width = numOrNull("width");
+
+    if (val("name") === "" || val("brand") === "" || val("model") === "" || diameter === null || width === null) {
+      alert("Заполни обязательные поля: Название, Бренд, Модель, Диаметр, Ширина");
+      return;
     }
 
-    function resetSearch() {
-        document.getElementById('searchForm').reset();
-        loadWheels();
+    const wheelData = {
+      name: val("name"),
+      brand: val("brand"),
+      model: val("model"),
+      diameter: diameter,
+      width: width,
+      et: numOrNull("et"),
+      dia: numOrNull("dia"),
+      pcd: val("pcd") === "" ? null : val("pcd"),
+    };
+
+    const url = currentWheelId ? `${API_BASE}/${currentWheelId}` : `${API_BASE}/`;
+    const method = currentWheelId ? "PATCH" : "POST";
+
+    try {
+      await fetchJson(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(wheelData),
+      });
+
+      modal.hide();
+      await loadWheels();
+    } catch (err) {
+      alert(`Ошибка при сохранении: ${err.message}`);
     }
+  }
 
-    function renderWheels(wheels) {
-        const tbody = document.getElementById('wheelTableBody');
-        tbody.innerHTML = '';
-        wheels.forEach(wheel => {
-            const row = document.createElement('tr');
-            row.innerHTML = `
-                <td>${wheel.id}</td>
-                <td>${wheel.name}</td>
-                <td>${wheel.brand}</td>
-                <td>${wheel.model}</td>
-                <td>${wheel.diameter}</td>
-                <td>${wheel.width}</td>
-                <td>${wheel.et !== null ? wheel.et : '-'}</td>
-                <td>${wheel.dia !== null ? wheel.dia : '-'}</td>
-                <td>${wheel.pcd || '-'}</td>
-                <td>
-                    <button class="btn btn-sm btn-warning" onclick="editWheel(${wheel.id})">Редактировать</button>
-                    <button class="btn btn-sm btn-danger" onclick="deleteWheel(${wheel.id})">Удалить</button>
-                </td>
-            `;
-            tbody.appendChild(row);
-        });
+  async function deleteWheel(id) {
+    if (!confirm("Вы уверены?")) return;
+
+    try {
+      await fetchJson(`${API_BASE}/${id}`, { method: "DELETE" });
+      await loadWheels();
+    } catch (err) {
+      alert(`Ошибка при удалении: ${err.message}`);
     }
+  }
 
-    function clearModal() {
-        document.getElementById('wheelForm').reset();
-        document.getElementById('wheelId').value = '';
-        document.getElementById('modalTitle').innerText = 'Добавить диск';
-        currentWheelId = null;
-    }
-
-    async function editWheel(id) {
-        const response = await fetch(`${API_BASE}/${id}`);
-        const wheel = await response.json();
-        document.getElementById('wheelId').value = wheel.id;
-        document.getElementById('name').value = wheel.name;
-        document.getElementById('brand').value = wheel.brand;
-        document.getElementById('model').value = wheel.model;
-        document.getElementById('diameter').value = wheel.diameter;
-        document.getElementById('width').value = wheel.width;
-        document.getElementById('et').value = wheel.et || '';
-        document.getElementById('dia').value = wheel.dia || '';
-        document.getElementById('pcd').value = wheel.pcd || '';
-        document.getElementById('modalTitle').innerText = 'Редактировать диск';
-        currentWheelId = id;
-        modal.show();
-    }
-
-    async function saveWheel() {
-        const wheelData = {
-            name: document.getElementById('name').value,
-            brand: document.getElementById('brand').value,
-            model: document.getElementById('model').value,
-            diameter: parseInt(document.getElementById('diameter').value),
-            width: parseInt(document.getElementById('width').value),
-            et: document.getElementById('et').value ? parseInt(document.getElementById('et').value) : null,
-            dia: document.getElementById('dia').value ? parseFloat(document.getElementById('dia').value) : null,
-            pcd: document.getElementById('pcd').value || null
-        };
-
-        let url = API_BASE;
-        let method = 'POST';
-        if (currentWheelId) {
-            url = `${API_BASE}/${currentWheelId}`;
-            method = 'PATCH';
-        }
-
-        const response = await fetch(url, {
-            method: method,
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(wheelData)
-        });
-
-        if (response.ok) {
-            modal.hide();
-            loadWheels();
-        } else {
-            alert('Ошибка при сохранении');
-        }
-    }
-
-    async function deleteWheel(id) {
-        if (!confirm('Вы уверены?')) return;
-        const response = await fetch(`${API_BASE}/${id}`, { method: 'DELETE' });
-        if (response.ok) {
-            loadWheels();
-        } else {
-            alert('Ошибка при удалении');
-        }
-    }
+  // делаем функции доступными для атрибутов onclick в HTML (resetSearch, clearModal, saveWheel)
+  window.resetSearch = resetSearch;
+  window.clearModal = clearModal;
+  window.saveWheel = saveWheel;
 </script>
 {% endblock %}

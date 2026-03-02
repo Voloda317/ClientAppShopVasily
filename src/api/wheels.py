@@ -31,7 +31,7 @@ async def get_wheels():
         raise HTTPException(status_code=500, detail="Внутренняя ошибка сервера")
 
 
-@router.get("/search/", response_model=List[WheelOut])
+@router.get("/search", response_model=List[WheelOut])
 async def search_wheels(
     name: Optional[str] = Query(None),
     brand: Optional[str] = Query(None),
@@ -40,34 +40,40 @@ async def search_wheels(
     width: Optional[int] = Query(None),
     et: Optional[int] = Query(None),
     dia: Optional[float] = Query(None),
-    pcd: Optional[str] = Query(None)
+    pcd: Optional[str] = Query(None),
 ):
-    params = {}
-    if name: params["name"] = name
-    if brand: params["brand"] = brand
-    if model: params["model"] = model
-    if diameter: params["diameter"] = diameter
-    if width: params["width"] = width
-    if et: params["et"] = et
-    if dia: params["dia"] = dia
-    if pcd: params["pcd"] = pcd
+    params = {
+        k: v
+        for k, v in {
+            "name": name,
+            "brand": brand,
+            "model": model,
+            "diameter": diameter,
+            "width": width,
+            "et": et,
+            "dia": dia,
+            "pcd": pcd,
+        }.items()
+        if v is not None and v != ""
+    }
 
-    logger.info(f"Поиск дисков с фильтрами: {params}")
+    logger.info("Поиск дисков с фильтрами: %s", params)
+
     try:
         async with httpx.AsyncClient() as client:
-            response = await client.get(f"{SERVER_URL}/wheels/search", params=params)
-            if response.status_code != 200:
-                logger.error(f"Ошибка поиска дисков: {response.status_code}")
-                raise HTTPException(status_code=response.status_code, detail=response.text)
-            data = response.json()
-            logger.info(f"Поиск вернул {len(data)} результатов")
+            r = await client.get(f"{SERVER_URL}/wheels/search", params=params)
+            r.raise_for_status()
+            data = r.json()
+            logger.info("Поиск вернул %d результатов", len(data))
             return data
+
     except httpx.RequestError as e:
-        logger.error(f"Ошибка соединения с сервером при поиске дисков: {e}")
+        logger.error("Ошибка соединения с сервером при поиске дисков: %s", e)
         raise HTTPException(status_code=503, detail="Сервер временно недоступен")
-    except Exception as e:
-        logger.error(f"Неожиданная ошибка при поиске дисков: {e}")
-        raise HTTPException(status_code=500, detail="Внутренняя ошибка сервера")
+
+    except httpx.HTTPStatusError as e:
+        logger.error("Ошибка поиска дисков: %s", e.response.status_code)
+        raise HTTPException(status_code=e.response.status_code, detail=e.response.text)
 
 
 @router.get("/{wheel_id}", response_model=WheelOut)
